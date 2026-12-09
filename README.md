@@ -27,3 +27,6 @@ assets/fonts/           Inter (body) and Oxanium (titles), self-hosted
 2. Add `{ label: "Name", href: "/<name>/" }` to `SECTIONS` in `assets/js/nav.js`. Also add it to the `<ul id="section-list">` fallback in `index.html`.
 3. On every non-landing (section) page, make the header title and bolt link to the landing page, `href="/"` (https://capitalbuzz.github.io/).
 4. Branch, PR, squash-merge. Never force-push or commit straight to `main`.
+
+## Shared nav buttons (standing rule)
+Nav buttons share one style across sites; change both together. The landing sidebar section links and the stocks report/date pills use the `.nav-btn` class; the theme toggle on both sites and the landing menu button use `.nav-icon-btn`. Both classes and the `--nav-*` tokens live in the `SHARED NAV BUTTONS` block of `assets/css/site.css`, which is identical in `capitalbuzz/capitalbuzz.github.io` and `capitalbuzz/stocks`. Rest: transparent with muted text. Hover: `--hover` fill and hairline `--accent-line` border. Focus (keyboard): 2px `--focus` outline. Current (`aria-current="page"`): subtle red tint `--pill-bg`, hairline `--pill-border`, soft `--pill-glow`. Size: 32px on desktop, 44px on phones and touch screens.

@@ -7,17 +7,17 @@ Landing page for https://capitalbuzz.github.io/ (static, no build step). Section
 index.html              landing page: bolt hero + left section nav
 404.html                themed not-found page
 robots.txt  .nojekyll
-assets/css/site.css     styles. Red theme: accent #d4152a (light) / #ff2a3d (dark); only the top bar and sidebar edges glow (lightsaber), see the saber-* tokens: hairline core (0.5px on 2x screens) and a smooth one-sided gradient halo reaching 30px
+assets/css/site.css     styles. Red theme: one red scale (OKLCH hue 24.1, --red-50..--red-900); accent red-600 #d00025 (light) / red-500 #ff2b3c (dark); light theme is soft grey (#f3f4f6 page, #fafbfc surfaces); only the top bar and sidebar edges glow (lightsaber), see the saber-* tokens: hairline core (0.5px on 2x screens) and a smooth one-sided gradient halo reaching 26px (--saber-reach)
 assets/js/theme.js      light/dark theme (localStorage "cb-theme", shared with /stocks)
 assets/js/nav.js        section list (SECTIONS) + mobile drawer
 assets/js/redirect.js   sends old /#current and /#YYYY-MM-DD links to /stocks/
 assets/img/favicon-{dark,light}-bolt.svg  tab favicons: the C/B monogram bolt (hinted small-size path), transparent background.
-                        Opposite of the site theme: dark (black) bolt on light, light (white) bolt on dark.
+                        Red in both themes, each matching that theme's accent: favicon-dark-bolt (shown in light theme) = red-600 #d00025, favicon-light-bolt (shown in dark theme) = red-500 #ff2b3c.
                         OS media-query link pair before JS; theme.js pins them to the chosen cb-theme
 assets/img/favicon-{dark,light}-bolt-32.png/.ico  matching transparent 32px PNG and ICO (16/32/48) fallbacks; the 16px ICO frame is the solid bolt silhouette (letters are illegible at 16px)
-apple-touch-icon.png (180), icon-192/512.png  home-screen icons: black monogram on an opaque white tile
+apple-touch-icon.png (180), icon-192/512.png  home-screen icons: red-600 monogram on an opaque soft-grey tile (#f3f4f6)
 In-page bolt (navbar brand, hero): same Phosphor lightning silhouette with inner negative cutouts,
-                        the C and B are inset copies of the bolt's own outline (even stroke with optical correction on the flatter edges), built on a keyline grid: margin = 3/4 stroke, C/B gap = 4/3 stroke, corner radii proportional to the stroke, every terminal cut parallel to the long edges on shared keylines, whole mark optically centred (ink centroid at 128,128). The navbar bolt uses a hinted small-size path (same silhouette, heavier inset) and the hero uses the full-detail path. Every letter edge is parallel to a bolt edge. Tab favicons stay plain.
+                        the C and B are inset copies of the bolt's own outline (even stroke with optical correction on the flatter edges), built on a keyline grid: margin = 3/4 stroke, C/B gap = 4/3 stroke, corner radii proportional to the stroke, every terminal cut parallel to the long edges on shared keylines, whole mark optically centred (ink centroid at 128,128). The navbar bolt uses a hinted small-size path (same silhouette, heavier inset) and the hero uses the full-detail path. Every letter edge is parallel to a bolt edge. Tab favicons use the same monogram bolt, in red.
 site.webmanifest        minimal manifest (icons 192/512)
 assets/fonts/           Inter (body) and Oxanium (titles), self-hosted
 ```

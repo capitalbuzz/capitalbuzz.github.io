@@ -7,7 +7,7 @@ Landing page for https://capitalbuzz.github.io/ (static, no build step). Section
 index.html              landing page: bolt hero + left section nav
 404.html                themed not-found page
 robots.txt  .nojekyll
-assets/css/site.css     styles. Red theme: accent #d4152a (light) / #ff2a3d (dark); only the top bar and sidebar edges glow (lightsaber), see the saber-* tokens
+assets/css/site.css     styles. Red theme: accent #d4152a (light) / #ff2a3d (dark); only the top bar and sidebar edges glow (lightsaber), see the saber-* tokens: hairline core (0.5px on 2x screens) and a smooth one-sided gradient halo reaching 30px
 assets/js/theme.js      light/dark theme (localStorage "cb-theme", shared with /stocks)
 assets/js/nav.js        section list (SECTIONS) + mobile drawer
 assets/js/redirect.js   sends old /#current and /#YYYY-MM-DD links to /stocks/

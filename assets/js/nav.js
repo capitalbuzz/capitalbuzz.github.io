@@ -14,6 +14,7 @@
     SECTIONS.forEach(function (s) {
       var li = document.createElement("li");
       var a = document.createElement("a");
+      a.className = "nav-btn";
       a.href = s.href;
       a.textContent = s.label;
       if (location.pathname.indexOf(s.href) === 0) a.setAttribute("aria-current", "page");

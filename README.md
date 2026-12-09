@@ -17,7 +17,7 @@ assets/img/favicon-{dark,light}-bolt.svg  tab favicon bolts (Phosphor "lightning
 assets/img/favicon-{dark,light}-bolt-32.png/.ico  matching transparent 32px PNG and ICO fallbacks
 apple-touch-icon.png (180), icon-192/512.png  home-screen icons (unchanged, opaque)
 In-page bolt (navbar brand, hero): same Phosphor lightning silhouette with inner negative cutouts,
-                        the C and B are inset copies of the bolt's own outline (even stroke with optical correction on the flatter edges, small corner radii, tighter at the tips). The navbar bolt uses a hinted small-size path (same silhouette, heavier inset) and the hero uses the full-detail path. Every letter edge is parallel to a bolt edge. Tab favicons stay plain.
+                        the C and B are inset copies of the bolt's own outline (even stroke with optical correction on the flatter edges), built on a keyline grid: margin = 3/4 stroke, C/B gap = 4/3 stroke, corner radii proportional to the stroke, every terminal cut parallel to the long edges on shared keylines, whole mark optically centred (ink centroid at 128,128). The navbar bolt uses a hinted small-size path (same silhouette, heavier inset) and the hero uses the full-detail path. Every letter edge is parallel to a bolt edge. Tab favicons stay plain.
 site.webmanifest        minimal manifest (icons 192/512)
 assets/fonts/           Inter (body) and Oxanium (titles), self-hosted
 ```

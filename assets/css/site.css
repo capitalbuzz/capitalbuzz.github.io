@@ -18,30 +18,36 @@ html:root {
   --font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-title: "Oxanium", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --page: #ffffff; --surface: #ffffff; --alt: #f8f8f7; --hover: #f5f5f4; --pane: #f8f8f7;
-  --ink: #0a0a0a; --muted: #5c5c59; --accent: #0a0a0a; --focus: #0a0a0a;
+  --ink: #0a0a0a; --muted: #5c5c59;
+  --accent: #d4152a; --focus: #d4152a; --accent-ink: #ffffff; --accent-hover: #a80f20; --accent-line: rgba(212, 21, 42, 0.45); --active-bg: rgba(212, 21, 42, 0.07);
+  --saber-core: #ff6573; --bolt-glow: rgba(212, 21, 42, 0.16);
+  --saber-glow: 0 0 1px 0 rgba(255, 42, 61, 0.55), 0 0 4px 1px rgba(255, 42, 61, 0.30), 0 0 10px 2px rgba(255, 42, 61, 0.16), 0 0 22px 4px rgba(255, 42, 61, 0.08);
   --line: rgba(10, 10, 10, 0.10); --line-strong: rgba(10, 10, 10, 0.16); --hair: 1px;
   --up: #137333; --down: #b3261e; --range: #5c5c59;
   --pill-bull: rgba(19, 115, 51, 0.10); --pill-bear: rgba(179, 38, 30, 0.09); --pill-rng: rgba(10, 10, 10, 0.06);
   --bg: #ffffff; --tip: #ffffff; --shadow: 0 8px 24px rgba(10, 10, 10, 0.10);
   --card-shadow: 0 1px 2px rgba(10, 10, 10, 0.04);
   --chip: transparent; --chip-on: #0a0a0a; --chip-on-ink: #ffffff; --bar: rgba(255, 255, 255, 0.82);
-  --hero-glow: radial-gradient(48% 40% at 50% 46%, rgba(10, 10, 10, 0.05), transparent 72%);
-  --ring: rgba(10, 10, 10, 0.16); --halo: rgba(10, 10, 10, 0.05);
+  --hero-glow: radial-gradient(48% 40% at 50% 46%, rgba(212, 21, 42, 0.06), transparent 72%);
+  --ring: rgba(212, 21, 42, 0.30); --halo: rgba(212, 21, 42, 0.07);
   --radius: 8px; --radius-lg: 12px;
   --safe-l: max(16px, env(safe-area-inset-left)); --safe-r: max(16px, env(safe-area-inset-right));
 }
 html[data-theme="dark"]:root {
   color-scheme: dark;
   --page: #0a0a0b; --surface: #121214; --alt: #0f0f11; --hover: #17171a; --pane: #121214;
-  --ink: #f5f5f4; --muted: #a1a1a6; --accent: #f5f5f4; --focus: #f5f5f4;
+  --ink: #f5f5f4; --muted: #a1a1a6;
+  --accent: #ff2a3d; --focus: #ff2a3d; --accent-ink: #0a0a0b; --accent-hover: #ff6b78; --accent-line: rgba(255, 42, 61, 0.55); --active-bg: rgba(255, 42, 61, 0.13);
+  --saber-core: #ffe4e7; --bolt-glow: rgba(255, 42, 61, 0.42);
+  --saber-glow: 0 0 1px 0 rgba(255, 90, 105, 1), 0 0 4px 1px rgba(255, 42, 61, 0.85), 0 0 10px 2px rgba(255, 42, 61, 0.55), 0 0 24px 5px rgba(255, 42, 61, 0.32), 0 0 56px 10px rgba(255, 42, 61, 0.16);
   --line: rgba(255, 255, 255, 0.09); --line-strong: rgba(255, 255, 255, 0.15);
   --up: #4cc774; --down: #ff7b7b; --range: #a1a1a6;
   --pill-bull: rgba(76, 199, 116, 0.14); --pill-bear: rgba(255, 123, 123, 0.14); --pill-rng: rgba(255, 255, 255, 0.07);
   --bg: #0a0a0b; --tip: #1a1a1d; --shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
   --card-shadow: none;
   --chip-on: #f5f5f4; --chip-on-ink: #0a0a0b; --bar: rgba(10, 10, 11, 0.78);
-  --hero-glow: radial-gradient(46% 38% at 50% 44%, rgba(255, 255, 255, 0.09), transparent 72%);
-  --ring: rgba(245, 245, 244, 0.22); --halo: rgba(245, 245, 244, 0.08);
+  --hero-glow: radial-gradient(46% 38% at 50% 44%, rgba(255, 42, 61, 0.11), transparent 72%);
+  --ring: rgba(255, 42, 61, 0.42); --halo: rgba(255, 42, 61, 0.14);
 }
 @media (min-resolution: 2dppx), (-webkit-min-device-pixel-ratio: 2) {
   html:root { --hair: 0.5px; }
@@ -57,7 +63,7 @@ html body {
 }
 a, button, summary { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
-::selection { background: var(--ink); color: var(--page); }
+::selection { background: var(--accent); color: var(--accent-ink); }
 input, select, textarea { font: inherit; }
 .bolt, .bolt-sm { flex: 0 0 auto; display: block; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -200,7 +206,38 @@ html:root {
   .hero { margin-left: 0; padding-top: calc(88px + env(safe-area-inset-top)); }
   input, select, textarea { font-size: 16px; }
 }
+/* Red theme: lightsaber structural dividers. Only the top bar edge and the sidebar edge glow (a thin bright core plus a layered red halo);
+   table rows and card hairlines stay neutral. */
+.topbar, .bar { isolation: isolate; border-bottom-color: transparent; }
+.topbar::after, .bar::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: calc(var(--hair) * -1); height: 1px; z-index: -1; pointer-events: none;
+  background: var(--saber-core); box-shadow: var(--saber-glow); animation: saber-hum 5.5s ease-in-out infinite;
+}
+@keyframes saber-hum { 0%, 100% { opacity: 1; } 50% { opacity: 0.8; } }
+.b::after { background: var(--accent); }
+.brand .bolt { color: var(--accent); }
+.theme-btn:hover, .menu-btn:hover { border-color: var(--accent); color: var(--accent); }
+.theme-btn:focus-visible, .menu-btn:focus-visible { border-color: var(--accent); }
+.notfound a { color: var(--accent); text-underline-offset: 3px; }
+.notfound a:hover { color: var(--accent-hover); }
+
+.section-list a:hover { background: var(--hover); border-color: var(--accent-line); }
+.section-list a:hover::after { color: var(--accent); }
+.section-list a[aria-current="page"] { background: var(--active-bg); color: var(--ink); border-color: var(--accent); box-shadow: inset 2px 0 0 var(--accent); }
+.section-list a[aria-current="page"]::after { color: var(--accent); }
+.bolt-hero { color: var(--accent); filter: drop-shadow(0 0 10px var(--bolt-glow)); }
+body:has(> .sidebar)::before {
+  content: ""; position: fixed; z-index: 55; pointer-events: none; width: 1px;
+  left: calc(var(--side-w, 248px) - 1px); top: calc(var(--bar-h) + env(safe-area-inset-top)); bottom: 0;
+  background: var(--saber-core); box-shadow: var(--saber-glow); animation: saber-hum 5.5s ease-in-out 0.9s infinite;
+}
+@media (max-width: 767px) {
+  body:has(> .sidebar)::before { left: calc(min(86vw, 320px) - 1px); opacity: 0; transition: opacity 0.2s ease; animation: none; }
+  body.menu-open:has(> .sidebar)::before { opacity: 1; transition: opacity 0.2s ease 0.14s; animation: saber-hum 5.5s ease-in-out 0.9s infinite; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .topbar::after, .bar::after, body:has(> .sidebar)::before { animation: none !important; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .sidebar { will-change: auto; }
   .bolt-hero, .hero-ripple { animation: none !important; will-change: auto; }

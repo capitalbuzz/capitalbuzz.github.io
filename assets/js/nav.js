@@ -41,6 +41,17 @@
       if (btn) btn.focus();
     }
   });
+  // Swipe the drawer left to close it.
+  var x0 = null, y0 = null;
+  if (sidebar) {
+    sidebar.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    sidebar.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = Math.abs(e.changedTouches[0].clientY - y0);
+      x0 = null;
+      if (dx < -50 && dy < 40) setOpen(false);
+    }, { passive: true });
+  }
   window.addEventListener("resize", function () {
     if (window.innerWidth >= 768) setOpen(false);
   });

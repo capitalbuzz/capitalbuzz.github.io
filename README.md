@@ -7,7 +7,7 @@ Landing page for https://capitalbuzz.github.io/ (static, no build step). Section
 index.html              landing page: bolt hero + left sidebar of section links (desktop: always shown, as wide as the widest section link plus 32px padding on each side; phones: drawer)
 404.html                themed not-found page
 robots.txt  .nojekyll
-assets/css/site.css     styles. Red theme: one red scale (OKLCH hue 24.1, --red-50..--red-900); accent red-600 #d00025 (light) / red-500 #ff2b3c (dark); light theme is soft grey (#f3f4f6 page, #fafbfc surfaces); only the top bar and sidebar edges glow (lightsaber), see the saber-* tokens: hairline core (0.5px on 2x screens) and a smooth one-sided gradient halo reaching 26px (--saber-reach)
+assets/css/site.css     styles. Red theme: one red scale (OKLCH hue 24.1, --red-50..--red-900); accent red-600 #d00025 (light) / red-500 #ff2b3c (dark); light theme is soft grey (#eceef1 page, #f4f5f7 surfaces); only the top bar and sidebar edges glow (lightsaber), see the saber-* tokens: hairline core (0.5px on 2x screens) and a short one-sided directional emission reaching 20px (--saber-reach): a brighter band hugging the core that falls off steadily to transparent
 assets/js/theme.js      light/dark theme (localStorage "cb-theme", shared with /stocks)
 assets/js/nav.js        section list (SECTIONS) in the sidebar/drawer
 assets/js/redirect.js   sends old /#current and /#YYYY-MM-DD links to /stocks/

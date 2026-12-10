@@ -9,10 +9,8 @@
   var scrim = document.getElementById("scrim");
   var sidebar = document.getElementById("sidebar");
 
-  // Same section list in the drawer (phones) and centered in the top bar (desktop).
-  [list, document.getElementById("topbar-list")].forEach(function (target) {
-    if (!target) return;
-    target.innerHTML = "";
+  if (list) {
+    list.innerHTML = "";
     SECTIONS.forEach(function (s) {
       var li = document.createElement("li");
       var a = document.createElement("a");
@@ -21,9 +19,9 @@
       a.textContent = s.label;
       if (location.pathname.indexOf(s.href) === 0) a.setAttribute("aria-current", "page");
       li.appendChild(a);
-      target.appendChild(li);
+      list.appendChild(li);
     });
-  });
+  }
 
   function setOpen(open) {
     document.body.classList.toggle("menu-open", open);
@@ -58,4 +56,23 @@
   window.addEventListener("resize", function () {
     if (window.innerWidth >= 768) setOpen(false);
   });
+
+  // Desktop sidebar collapse: slim rail with the bolt as the expand button. Remembered in localStorage "cb-sidebar".
+  var root = document.documentElement;
+  var collapseBtn = document.getElementById("side-collapse");
+  var expandBtn = document.getElementById("rail-expand");
+  function syncCollapse() {
+    var collapsed = root.classList.contains("sidebar-collapsed");
+    if (collapseBtn) collapseBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+    if (expandBtn) expandBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+  }
+  function setCollapsed(collapsed, focusTarget) {
+    root.classList.toggle("sidebar-collapsed", collapsed);
+    try { localStorage.setItem("cb-sidebar", collapsed ? "collapsed" : "expanded"); } catch (e) {}
+    syncCollapse();
+    if (focusTarget) focusTarget.focus();
+  }
+  if (collapseBtn) collapseBtn.addEventListener("click", function () { setCollapsed(true, expandBtn); });
+  if (expandBtn) expandBtn.addEventListener("click", function () { setCollapsed(false, collapseBtn); });
+  syncCollapse();
 })();

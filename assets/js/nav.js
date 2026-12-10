@@ -57,22 +57,6 @@
     if (window.innerWidth >= 768) setOpen(false);
   });
 
-  // Desktop sidebar collapse: slim rail with the bolt as the expand button. Remembered in localStorage "cb-sidebar".
-  var root = document.documentElement;
-  var collapseBtn = document.getElementById("side-collapse");
-  var expandBtn = document.getElementById("rail-expand");
-  function syncCollapse() {
-    var collapsed = root.classList.contains("sidebar-collapsed");
-    if (collapseBtn) collapseBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
-    if (expandBtn) expandBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
-  }
-  function setCollapsed(collapsed, focusTarget) {
-    root.classList.toggle("sidebar-collapsed", collapsed);
-    try { localStorage.setItem("cb-sidebar", collapsed ? "collapsed" : "expanded"); } catch (e) {}
-    syncCollapse();
-    if (focusTarget) focusTarget.focus();
-  }
-  if (collapseBtn) collapseBtn.addEventListener("click", function () { setCollapsed(true, expandBtn); });
-  if (expandBtn) expandBtn.addEventListener("click", function () { setCollapsed(false, collapseBtn); });
-  syncCollapse();
+  // Drop the retired collapse setting from round 15.
+  try { localStorage.removeItem("cb-sidebar"); } catch (e) {}
 })();

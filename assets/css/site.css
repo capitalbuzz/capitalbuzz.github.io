@@ -197,33 +197,36 @@ html:root {
   .hero { margin-left: 0; padding-top: calc(88px + env(safe-area-inset-top)); }
   input, select, textarea { font-size: 16px; }
 }
-html:root { --side-w: 248px; --rail-w: 60px; }
-
-/* Collapsible sidebar (desktop, >=768px). Collapsed = slim rail (--rail-w) that keeps the vertical saber edge.
-   The C/B bolt at the top of the rail is the expand button; the chevron at the top of the expanded sidebar collapses it.
-   State: html.sidebar-collapsed, set before first paint by the inline script in <head> from localStorage "cb-sidebar". */
-.side-tools { display: none; }
+/* Desktop sidebar is always shown and hugs the widest section link: the link's own width plus 32px on each side.
+   It sits in the first grid column, so the hero fills the rest and re-centers there, and the sidebar's own
+   right-edge pseudos draw the vertical saber line (body pseudos are off on desktop). */
 @media (min-width: 768px) {
-  html.sidebar-collapsed { --side-w: var(--rail-w); }
-  .sidebar, .hero { transition: width 0.24s ease, margin-left 0.24s ease; }
-  body:has(> .sidebar)::before, body:has(> .sidebar)::after { transition: left 0.24s ease; }
-  .side-tools { display: flex; align-items: center; justify-content: flex-end; margin: -4px 0 10px; min-height: 44px; }
-  .side-collapse { cursor: pointer; padding: 0; }
-  .side-collapse svg { width: 18px; height: 18px; }
-  .rail-expand {
-    display: none; align-items: center; justify-content: center;
-    width: 44px; height: 44px; padding: 0; border: 0; border-radius: 999px; cursor: pointer;
-    background: transparent; color: var(--accent);
-    transition: background-color 0.18s ease, box-shadow 0.18s ease;
+  body:has(> .sidebar) {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-rows: minmax(100vh, auto);
   }
-  .rail-bolt { width: 26px; height: 26px; display: block; transition: filter 0.18s ease; }
-  .rail-expand:hover { background: var(--hover); }
-  .rail-expand:hover .rail-bolt { filter: drop-shadow(0 0 6px var(--bolt-glow)); }
-  html.sidebar-collapsed .side-tools { justify-content: center; }
-  html.sidebar-collapsed .side-collapse { display: none; }
-  html.sidebar-collapsed .rail-expand { display: flex; }
-  html.sidebar-collapsed .sidebar { padding-left: 0; padding-right: 0; overflow-x: hidden; }
-  html.sidebar-collapsed .sidebar nav { display: none; }
+  .sidebar {
+    position: relative; top: auto; bottom: auto; left: auto;
+    grid-column: 1; grid-row: 1;
+    width: fit-content; min-width: 7.5rem;
+    margin-top: calc(var(--bar-h) + env(safe-area-inset-top));
+    padding-left: max(32px, env(safe-area-inset-left)); padding-right: 32px;
+    overflow: visible; border-right-color: transparent;
+  }
+  .hero { grid-column: 2; grid-row: 1; margin-left: 0; }
+  .sidebar::before, .sidebar::after {
+    content: ""; position: absolute; z-index: 1; pointer-events: none;
+    top: 0; bottom: 0; left: 100%;
+  }
+  .sidebar::before {
+    width: var(--saber-core-w);
+    background: var(--saber-core); animation: saber-hum 6s ease-in-out 0.9s infinite;
+  }
+  .sidebar::after {
+    width: var(--saber-reach);
+    background: var(--saber-glow-v); animation: saber-hum 6s ease-in-out 0.9s infinite;
+  }
 }
 
 /* Red theme: lightsaber structural dividers. Only the top bar edge and the sidebar edge glow: a hairline core plus a smooth gradient halo
@@ -249,6 +252,9 @@ body:has(> .sidebar)::before {
 body:has(> .sidebar)::after {
   width: var(--saber-reach); left: calc(var(--side-w, 248px) - var(--saber-core-w));
   background: var(--saber-glow-v); animation: saber-hum 6s ease-in-out 0.9s infinite;
+}
+@media (min-width: 768px) {
+  body:has(> .sidebar)::before, body:has(> .sidebar)::after { content: none; }
 }
 @media (max-width: 767px) {
   body:has(> .sidebar)::before { left: calc(min(86vw, 320px) - var(--saber-core-w)); }
